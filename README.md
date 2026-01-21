@@ -130,7 +130,7 @@
 
 ---
 
-**项目地址**：[GitHub Repository]  
+**项目地址**：[[GitHub Repository](https://github.com/zhangwen-max/LLMWriter?tab=readme-ov-file)]  
 **技术栈**：Python、Qdrant、LLM（Qwen）、RAG、Prompt Engineering  
 **项目类型**：AI 应用开发 / RAG 应用 / 内容生成工具
 
