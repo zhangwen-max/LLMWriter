@@ -1,0 +1,247 @@
+2026-01-22 15:16:37,599 - app.cli.commands - INFO - 开始生成第 1 章...
+2026-01-22 15:18:33,260 - app.cli.commands - INFO - 开始生成第 1 章...
+2026-01-22 15:18:33,260 - app.cli.commands - ERROR - 配置错误: ALI_API_KEY 未配置，请在 .env 文件中设置
+2026-01-22 15:20:12,441 - app.cli.commands - INFO - 开始生成第 1 章...
+2026-01-22 15:20:12,614 - app.infrastructure.vector_store - INFO - 向量库初始化: 使用Qdrant, URL=https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io, Collection=novel_memory
+2026-01-22 15:20:14,919 - httpx - INFO - HTTP Request: GET https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-01-22 15:20:16,670 - httpx - INFO - HTTP Request: GET https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections "HTTP/1.1 200 OK"
+2026-01-22 15:20:17,443 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/index?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:20:18,101 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/index?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:20:18,102 - app.infrastructure.vector_store - INFO - 向量库初始化成功: Qdrant
+2026-01-22 15:20:18,102 - app.services.chapter_service - INFO - 开始生成第 1 章
+2026-01-22 15:20:18,103 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:20:18,104 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_152018_104.txt
+2026-01-22 15:20:21,008 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:20:21,009 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 205
+2026-01-22 15:20:21,009 - app.services.chapter_service - INFO - 意图生成完成: 介绍故事背景和主要角色，建立秦风与秦云之间的关系，并在秦城中铺垫潜在的矛盾与张力，为后续冲突的发展奠定基础。
+2026-01-22 15:20:21,009 - app.services.rag_service - INFO - 生成第1章，跳过RAG检索（无历史章节）
+2026-01-22 15:20:21,010 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:20:21,010 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_152021_010.txt
+2026-01-22 15:20:36,750 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:20:36,751 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 795
+2026-01-22 15:20:36,752 - app.services.chapter_service - INFO - Beat Sheet生成完成: 10 个场景
+2026-01-22 15:20:36,752 - app.services.chapter_service - INFO - 发现新实体: ['秦风', '秦云', '秦城', '秦家大宅', '钟楼', '玉佩', '宗门遴选', '边境异动', '流民', '城防军', '秦家护卫', '神秘营地']，执行二次检索
+2026-01-22 15:20:36,995 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:20:36,998 - app.cli.commands - ERROR - 生成章节失败: 'QdrantClient' object has no attribute 'search'
+Traceback (most recent call last):
+  File "D:\pythonwenjian\LLMWriter123\app\cli\commands.py", line 83, in write_chapter
+    chapter = chapter_service.generate_chapter(
+  File "D:\pythonwenjian\LLMWriter123\app\services\chapter_service.py", line 69, in generate_chapter
+    secondary_context = self.rag.retrieve_entity_info(new_entities, chapter_num)
+  File "D:\pythonwenjian\LLMWriter123\app\services\rag_service.py", line 161, in retrieve_entity_info
+    results = self.vector_store.search(
+  File "D:\pythonwenjian\LLMWriter123\app\infrastructure\vector_store\qdrant_store.py", line 179, in search
+    results = self.client.search(
+AttributeError: 'QdrantClient' object has no attribute 'search'
+2026-01-22 15:31:48,596 - app.cli.commands - INFO - 开始生成第 1 章...
+2026-01-22 15:31:48,744 - app.infrastructure.vector_store - INFO - 向量库初始化: 使用Qdrant, URL=https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io, Collection=novel_memory
+2026-01-22 15:31:50,714 - httpx - INFO - HTTP Request: GET https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-01-22 15:31:51,915 - httpx - INFO - HTTP Request: GET https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections "HTTP/1.1 200 OK"
+2026-01-22 15:31:52,342 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/index?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:31:52,787 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/index?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:31:52,787 - app.infrastructure.vector_store - INFO - 向量库初始化成功: Qdrant
+2026-01-22 15:31:52,788 - app.services.chapter_service - INFO - 开始生成第 1 章
+2026-01-22 15:31:52,789 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:31:52,789 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_153152_789.txt
+2026-01-22 15:31:55,924 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:31:55,924 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 175
+2026-01-22 15:31:55,924 - app.services.chapter_service - INFO - 意图生成完成: 介绍秦城的背景与氛围，初步展现秦风与秦云之间的关系，并为后续冲突埋下伏笔。
+2026-01-22 15:31:55,925 - app.services.rag_service - INFO - 生成第1章，跳过RAG检索（无历史章节）
+2026-01-22 15:31:55,926 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:31:55,927 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_153155_926.txt
+2026-01-22 15:32:08,486 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:32:08,487 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 665
+2026-01-22 15:32:08,487 - app.services.chapter_service - INFO - Beat Sheet生成完成: 7 个场景
+2026-01-22 15:32:08,487 - app.services.chapter_service - INFO - 发现新实体: ['秦风', '秦云', '秦城', '老秦府', '祭城大典', '断刃', '蒙面黑影', '密信', '残缺印章']，执行二次检索
+2026-01-22 15:32:08,708 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:32:12,021 - httpx - INFO - HTTP Request: POST https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points/query "HTTP/1.1 200 OK"
+2026-01-22 15:32:12,023 - app.services.rag_service - INFO - RAG二次检索-实体: ['秦风', '秦云', '秦城', '老秦府', '祭城大典', '断刃', '蒙面黑影', '密信', '残缺印章'], 返回 0 条记忆
+2026-01-22 15:32:12,023 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:32:12,024 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_153212_023.txt
+2026-01-22 15:33:30,668 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:33:30,669 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 3841
+2026-01-22 15:33:30,669 - app.services.chapter_service - INFO - 正文生成完成: 3841 字
+2026-01-22 15:33:30,669 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:33:30,670 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_153330_670.txt
+2026-01-22 15:33:55,367 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:33:55,368 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 1481
+2026-01-22 15:33:55,368 - app.services.memory_service - INFO - 提取记忆成功 - 章节 1: events=10, facts=10, relationships=5, hooks=6
+2026-01-22 15:33:55,370 - app.services.memory_service - INFO - 记忆已保存到文件: D:\pythonwenjian\LLMWriter123\memories\0001.json
+2026-01-22 15:33:57,771 - httpx - INFO - HTTP Request: GET https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections "HTTP/1.1 200 OK"
+2026-01-22 15:33:58,056 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:33:59,863 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:00,207 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:01,399 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:01,506 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:02,638 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:02,832 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:03,972 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:04,097 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:05,245 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:05,363 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:06,466 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:06,577 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:07,704 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:07,860 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:08,869 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:08,983 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:10,055 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:10,185 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:11,298 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:11,400 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:12,440 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:12,556 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:13,665 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:13,840 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:15,016 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:15,157 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:16,266 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:16,433 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:17,473 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:17,591 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:18,660 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:18,768 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:19,811 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:19,923 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:20,973 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:21,208 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:22,196 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:22,303 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:23,320 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:23,451 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:24,472 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:24,588 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:25,604 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:25,737 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:26,785 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:26,897 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:27,969 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:28,130 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:29,226 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:29,357 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:30,419 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:30,557 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:31,602 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:31,770 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:32,896 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:33,032 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:34,177 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:34,280 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:35,414 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:35,533 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:34:36,680 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:34:36,680 - app.services.chapter_service - INFO - 记忆提取并保存完成: 31 条记忆
+2026-01-22 15:34:36,681 - app.services.chapter_service - INFO - 章节已保存: D:\pythonwenjian\LLMWriter123\chapters\0001.md
+2026-01-22 15:34:36,681 - app.cli.commands - INFO - 第 1 章生成完成！
+2026-01-22 15:34:36,682 - app.cli.commands - INFO - 标题: 第1章
+2026-01-22 15:34:36,682 - app.cli.commands - INFO - 内容长度: 3841 字
+2026-01-22 15:35:42,253 - app.cli.commands - INFO - 开始生成第 2 章...
+2026-01-22 15:35:42,392 - app.infrastructure.vector_store - INFO - 向量库初始化: 使用Qdrant, URL=https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io, Collection=novel_memory
+2026-01-22 15:35:43,786 - httpx - INFO - HTTP Request: GET https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-01-22 15:35:45,142 - httpx - INFO - HTTP Request: GET https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections "HTTP/1.1 200 OK"
+2026-01-22 15:35:45,587 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/index?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:35:46,058 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/index?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:35:46,058 - app.infrastructure.vector_store - INFO - 向量库初始化成功: Qdrant
+2026-01-22 15:35:46,059 - app.services.chapter_service - INFO - 开始生成第 2 章
+2026-01-22 15:35:46,060 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:35:46,061 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_153546_060.txt
+2026-01-22 15:35:50,106 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:35:50,107 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 225
+2026-01-22 15:35:50,107 - app.services.chapter_service - INFO - 意图生成完成: 介绍主角秦风在秦城的日常生活，并初步展现其性格特征与潜在能力，为后续剧情发展奠定基础。
+2026-01-22 15:35:50,389 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:35:51,346 - httpx - INFO - HTTP Request: POST https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points/query "HTTP/1.1 200 OK"
+2026-01-22 15:35:51,347 - app.services.rag_service - INFO - RAG检索-近期承接: 返回 10 条记忆
+2026-01-22 15:35:51,991 - httpx - INFO - HTTP Request: POST https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points/query "HTTP/1.1 200 OK"
+2026-01-22 15:35:51,992 - app.services.rag_service - INFO - RAG检索-世界规则: 返回 0 条记忆
+2026-01-22 15:35:52,604 - httpx - INFO - HTTP Request: POST https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points/query "HTTP/1.1 200 OK"
+2026-01-22 15:35:52,604 - app.services.rag_service - INFO - RAG检索-开放伏笔: 返回 6 条记忆
+2026-01-22 15:35:53,290 - httpx - INFO - HTTP Request: POST https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points/query "HTTP/1.1 200 OK"
+2026-01-22 15:35:53,290 - app.services.rag_service - INFO - RAG检索-角色关系: 返回 5 条记忆
+2026-01-22 15:35:53,980 - httpx - INFO - HTTP Request: POST https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points/query "HTTP/1.1 200 OK"
+2026-01-22 15:35:53,981 - app.services.rag_service - INFO - RAG检索-全局兜底: 返回 30 条记忆
+2026-01-22 15:35:53,981 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:35:53,982 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_153553_982.txt
+2026-01-22 15:36:09,946 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:36:09,946 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 981
+2026-01-22 15:36:09,947 - app.services.chapter_service - INFO - Beat Sheet生成完成: 10 个场景
+2026-01-22 15:36:09,947 - app.services.chapter_service - INFO - 发现新实体: ['城东市集', '面摊摊主', '铁匠铺', '旧书肆', '店主', '黑衣送信人', '密信', '老秦府', '秦云', '黑鳞商会', '祭城大典', '残玉', '秦氏密文']，执行二次检索
+2026-01-22 15:36:10,358 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:36:12,629 - httpx - INFO - HTTP Request: POST https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points/query "HTTP/1.1 200 OK"
+2026-01-22 15:36:12,630 - app.services.rag_service - INFO - RAG二次检索-实体: ['城东市集', '面摊摊主', '铁匠铺', '旧书肆', '店主', '黑衣送信人', '密信', '老秦府', '秦云', '黑鳞商会', '祭城大典', '残玉', '秦氏密文'], 返回 20 条记忆
+2026-01-22 15:36:12,630 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:36:12,631 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_153612_630.txt
+2026-01-22 15:37:41,714 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:37:41,714 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 3903
+2026-01-22 15:37:41,714 - app.services.chapter_service - INFO - 正文生成完成: 3903 字
+2026-01-22 15:37:41,714 - app.infrastructure.llm.qwen_client - INFO - LLM Request - Model: qwen-plus, Messages: 2
+2026-01-22 15:37:41,715 - app.infrastructure.llm.qwen_client - INFO - Prompt 已记录到: logs\prompts\prompt_20260122_153741_714.txt
+2026-01-22 15:38:03,363 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 15:38:03,364 - app.infrastructure.llm.qwen_client - INFO - LLM Response - Length: 1242
+2026-01-22 15:38:03,364 - app.services.memory_service - INFO - 提取记忆成功 - 章节 2: events=10, facts=10, relationships=5, hooks=5
+2026-01-22 15:38:03,366 - app.services.memory_service - INFO - 记忆已保存到文件: D:\pythonwenjian\LLMWriter123\memories\0002.json
+2026-01-22 15:38:04,651 - httpx - INFO - HTTP Request: GET https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections "HTTP/1.1 200 OK"
+2026-01-22 15:38:04,919 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:05,818 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:06,035 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:06,604 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:06,785 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:07,345 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:07,450 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:08,039 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:08,158 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:08,735 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:08,862 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:09,423 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:09,547 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:10,101 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:10,210 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:10,779 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:10,903 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:11,470 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:11,596 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:12,149 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:12,277 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:12,871 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:13,016 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:13,606 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:13,769 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:14,323 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:14,449 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:15,020 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:15,209 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:15,775 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:15,932 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:16,483 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:16,614 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:17,174 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:17,294 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:17,859 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:17,975 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:18,567 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:18,690 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:19,246 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:19,385 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:19,953 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:20,085 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:20,712 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:20,921 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:21,556 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:21,688 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:22,269 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:22,389 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:22,941 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:23,135 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:23,694 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:23,822 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:24,399 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:24,519 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:25,076 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:25,221 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:25,773 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:25,897 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-22 15:38:26,466 - httpx - INFO - HTTP Request: PUT https://f7c9ee98-8056-4e9f-a299-b549eb0fb24e.sa-east-1-0.aws.cloud.qdrant.io:6333/collections/novel_memory/points?wait=true "HTTP/1.1 200 OK"
+2026-01-22 15:38:26,467 - app.services.chapter_service - INFO - 记忆提取并保存完成: 30 条记忆
+2026-01-22 15:38:26,468 - app.services.chapter_service - INFO - 章节已保存: D:\pythonwenjian\LLMWriter123\chapters\0002.md
+2026-01-22 15:38:26,468 - app.cli.commands - INFO - 第 2 章生成完成！
+2026-01-22 15:38:26,468 - app.cli.commands - INFO - 标题: 血染归途
+2026-01-22 15:38:26,468 - app.cli.commands - INFO - 内容长度: 3903 字

@@ -1,0 +1,13 @@
+{
+  "chapter": 1,
+  "title": "",
+  "words": 4000,
+  "pov": "第三人称",
+  "style": "快节奏、网文化、钩子",
+  "characters": ["秦风"],
+  "locations": ["秦城"],
+  "core_conflict": "",
+  "must_include": [""],
+  "must_avoid": ["必须避免的元素"],
+  "ending_hook": "结尾钩子"
+}

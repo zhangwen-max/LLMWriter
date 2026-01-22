@@ -1,0 +1,9 @@
+{
+  "name": "角色名",
+  "personality": "性格描述",
+  "motivation": "动机",
+  "abilities": "能力",
+  "relationships": "关系",
+  "bottom_line": "底线/不可违背项"
+}
+
