@@ -75,6 +75,17 @@ class QdrantStore(IVectorStore):
         except Exception as e:
             if "already exists" not in str(e).lower() and "duplicate" not in str(e).lower():
                 logger.debug(f"type索引创建检查: {e}")
+        
+        try:
+            self.client.create_payload_index(
+                collection_name=self.collection_name,
+                field_name="status",
+                field_schema=PayloadSchemaType.KEYWORD,
+            )
+            logger.debug("已创建/确认status字段索引")
+        except Exception as e:
+            if "already exists" not in str(e).lower() and "duplicate" not in str(e).lower():
+                logger.debug(f"status索引创建检查: {e}")
     
     def add_memory(self, memory: MemoryItem, embedding: List[float]):
         """
