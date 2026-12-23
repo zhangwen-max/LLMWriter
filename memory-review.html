@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>章节记忆检索 · LLMWriter</title>
+<style>
+body{margin:5vh auto;padding:0 5%;max-width:920px;background:#f6f5ef;color:#183b36;font:16px/1.7 system-ui}
+h1{margin:0;font:700 2.2rem/1.5 serif}small{letter-spacing:.14em}section{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+button,input,select{font:inherit;border:1px solid #acbcb6;padding:8px 12px;border-radius:6px;background:white;color:inherit;max-width:100%;box-sizing:border-box}
+button{background:#17584a;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:default}input[type=search]{flex:1;min-width:170px}
+article{padding:16px 4px;border-top:1px solid #c6d2ca;overflow-wrap:anywhere}header{color:#507465;font-size:14px}#status{color:#924415}label{display:block}
+</style>
+<small>LLMWriter / 章节索引</small><h1>章节记忆检索</h1>
+<p>选择一个或多个章节记忆 JSON 文件。文件仅在浏览器本地读取，重新选择会替换本次索引。</p>
+<label>导入章节　<input type="file" multiple accept=".json" id="files"></label>
+<section><input type="search" aria-label="检索" id="query" placeholder="人物、地点或线索，空格分隔多个关键词">
+<select id="kind" aria-label="类型"><option value="">全部类型</option><option>事件</option><option>设定</option><option>关系</option><option>伏笔</option><option>标记为 open 的伏笔</option></select>
+<button id="save" disabled>导出筛选结果 .txt</button></section>
+<div role="alert" id="status"></div><p id="count" aria-live="polite"></p><main></main>
+<script>
+const $=s=>document.querySelector(s)
+let rows=[],hits=[],version=0
+const categories={events:'事件',facts:'设定',relationships:'关系',hooks:'伏笔'}
+function parse(file,data){
+ if(!Number.isInteger(data?.chapter)||data.chapter<1) throw Error('缺少有效章节号')
+ const entries=[]
+ for(const [key,label] of Object.entries(categories)){
+  if(!(key in data))continue
+  if(!Array.isArray(data[key]))throw Error(key+' 应为数组')
+  data[key].forEach((item,i)=>{
+   const text=typeof item==='string'?item:item?.text
+   if(typeof text!=='string'||!text.trim())throw Error(key+' 第 '+(i+1)+' 条缺少文本')
+   const state=key==='hooks'&&typeof item.status==='string'?item.status:''
+   const source=`第 ${data.chapter} 章 · ${label}${state?' / '+state:''} · ${file} · ${key}[${i}]`
+   entries.push({chapter:data.chapter,label,state,source,text})
+  })
+ }
+ if(!entries.length)throw Error('没有可读取的记忆')
+ return entries
+}
+function render(){
+ const terms=$('#query').value.toLowerCase().trim().split(/\s+/),kind=$('#kind').value
+ hits=rows.filter(r=>(!kind||kind===r.label||(kind.includes('open')&&r.state==='open'))&&terms.every(t=>r.text.toLowerCase().includes(t)))
+ $('#count').textContent=`匹配 ${hits.length} / ${rows.length} 条记忆`+(hits.length>500?' · 显示前 500 条，导出包含全部匹配':'')
+ $('#save').disabled=!hits.length
+ $('main').replaceChildren(...hits.slice(0,500).map(r=>{
+  const a=document.createElement('article'),h=document.createElement('header')
+  h.textContent=r.source
+  a.append(h,document.createTextNode(r.text))
+  return a
+ }))
+}
+$('#files').onchange=async e=>{
+ const current=++version,items=[],errors=[]
+ rows=[];render();$('#status').textContent='读取中…'
+ for(const f of Array.from(e.target.files)){
+  try{for(const row of parse(f.name,JSON.parse(await f.text())))items.push(row)}
+  catch(err){errors.push(f.name+' · '+err.message)}
+ }
+ if(current!==version)return
+ rows=items.sort((a,b)=>a.chapter-b.chapter)
+ $('#status').textContent=errors.join(' | ')
+ render()
+}
+$('#query').oninput=$('#kind').onchange=render
+$('#save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([hits.map(r=>r.source+'\n'+r.text).join('\n\n')],{type:'text/plain;charset=utf-8'}))
+ a.download='章节记忆.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+</script></html>
